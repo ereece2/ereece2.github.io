@@ -1,0 +1,73 @@
+* {
+ box-sizing: border-box;
+}
+body {
+ font-family: 'Inter', sans-serif;
+ font-size: 18px;
+ line-height: 1.6;
+ background-color: #fcfcfc;
+ color: #112040;
+ margin: 0;
+}
+h1, h2, h3 {
+ font-family: 'Poppins', sans-serif;
+}
+h1 {
+ color: #00998f;
+ margin: 0;
+}
+header {
+ padding: 24px;
+ border-bottom: 4px solid #0e9c93;
+ margin-bottom: 32px;
+}
+main {
+ padding: 0 24px;
+}
+#hero {
+ background-color: #e8ffe7;
+ padding: 32px;
+ margin-bottom: 32px;
+}
+.card {
+ background-color: #a5a5a5;
+ border: 2px solid #4a77d9;
+ padding: 24px;
+}
+footer {
+ padding: 16px 24px;
+ border-top: 1px solid #2a7b70;
+ margin-top: 32px;
+}
+/* ---- Layout: Homework 3 and Milestone 2 ---- */
+/* Photos shrink to fit small screens */
+img {
+ max-width: 100%;
+ height: auto;
+}
+/* Menu links side by side (Flexbox) */
+nav ul {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 24px;
+ list-style: none;
+ padding: 0 24px;
+}
+/* Cards in a grid: 1 per row on a phone */
+.cards {
+ display: grid;
+ grid-template-columns: 1fr;
+ gap: 24px;
+}
+/* Tablet (768px and wider): 2 cards per row */
+@media (min-width: 768px) {
+ .cards {
+ grid-template-columns: 1fr 1fr;
+ }
+}
+/* Laptop (1200px and wider): 3 cards per row */
+@media (min-width: 1200px) {
+ .cards {
+ grid-template-columns: 1fr 1fr 1fr;
+ }
+}
