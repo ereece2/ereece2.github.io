@@ -71,3 +71,28 @@ nav ul {
  grid-template-columns: 1fr 1fr 1fr;
  }
 }
+/* ---- Contact form: Milestone 3 ---- */
+label {
+ display: block;
+ margin-top: 16px;
+}
+input, textarea {
+ width: 100%;
+ padding: 8px;
+ font: inherit;
+}
+button {
+ margin-top: 16px;
+ padding: 8px 16px;
+ font: inherit;
+}
+/* Error messages stay hidden until a box is wrong */
+.error {
+ display: none;
+ color: #b00020;
+ margin: 8px 0 0;
+}
+input:user-invalid + .error,
+textarea:user-invalid + .error {
+ display: block;
+}
