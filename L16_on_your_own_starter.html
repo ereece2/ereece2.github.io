@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture 16 On Your Own: Skills List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      color: #1f2937;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; }
+    .row { display: flex; gap: 8px; }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #6b7280;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 14px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      background: #1d4ed8;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+    .error { color: #b91c1c; font-weight: bold; min-height: 1.5em; margin: 6px 0 0; }
+    ul { padding-left: 0; list-style: none; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      gap: 8px;
+      background: #eef2ff;
+      border-radius: 6px;
+    }
+    li span { overflow-wrap: anywhere; }
+    li button { background: #b91c1c; padding: 6px 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Skills I'm Learning</h1>
+
+    <form id="skill-form" novalidate>
+      <label for="skill-input">New skill</label>
+      <div class="row">
+        <input id="skill-input" type="text" autocomplete="off" aria-describedby="skill-error">
+        <button type="submit">Add</button>
+      </div>
+      <p id="skill-error" class="error" aria-live="polite"></p>
+    </form>
+
+    <p id="skill-count">0 skills</p>
+    <ul id="skill-list"></ul>
+  </main>
+
+  <script>
+    // Lecture 16 On Your Own: build a Skills list.
+    // The HTML and CSS are done. Your job is the JavaScript below.
+    // Work through Steps 1 to 5 in order, and test in the browser after each one.
+
+    // These are already done for you: grab the elements you need.
+    const form = document.querySelector('#skill-form');
+    const input = document.querySelector('#skill-input');
+    const error = document.querySelector('#skill-error');
+    const list = document.querySelector('#skill-list');
+    const count = document.querySelector('#skill-count');
+
+    // Step 5 (stretch, do this one last): make the "0 skills" text match the list.
+    // Hint: list.children.length is the number of <li> items. Call updateCount()
+    // after you add an item and after you remove one.
+    function updateCount() {
+      // TODO
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // stops the page from reloading when the form submits
+
+      const skill = input.value.trim();
+
+      // Step 1: if skill is empty, show a message ON THE PAGE (not alert()):
+      //   set error.textContent to something like 'Type a skill first.'
+      //   then use return; so nothing else in this function runs.
+      // TODO
+
+      // Step 2: build the new list item and add it to the list.
+      //   const li = document.createElement('li');
+      //   const text = document.createElement('span');
+      //   text.textContent = skill;               (textContent, not innerHTML)
+      //   const removeBtn = document.createElement('button');
+      //   removeBtn.type = 'button';
+      //   removeBtn.textContent = 'Remove';
+      //   removeBtn.setAttribute('aria-label', 'Remove ' + skill);
+      //   li.append(text, removeBtn);
+      //   list.append(li);
+      // TODO
+
+      // Step 3: reset for the next skill.
+      //   clear input.value and error.textContent, then call input.focus();
+      // TODO
+    });
+
+    // Step 1 (part 2): clear the error as soon as the user starts typing again.
+    input.addEventListener('input', function () {
+      // TODO: set error.textContent back to an empty string.
+    });
+
+    // Step 4: ONE click listener on the <ul> handles every Remove button.
+    // This is event delegation: the click bubbles up from the button to the list.
+    list.addEventListener('click', function (event) {
+      // TODO: if the thing that was clicked is a button, remove its <li>.
+      // Hint: const button = event.target.closest('button');
+      //       if (button) { button.closest('li').remove(); }
+      // Then put the cursor back in the input with input.focus();
+    });
+
+    // Test with ONLY your keyboard: Tab to the box, type a skill, press Enter.
+    // Then Tab to a Remove button and press Enter or Space. Everything should work.
+
+    /* ---------------------------------------------------------------
+       Check yourself (answers below, try them first):
+       1. After document.createElement('li'), what do you have to do
+          before it shows up on the page?
+       2. Why use textContent instead of innerHTML for text someone typed?
+       3. With event delegation on the <ul>, what does event.target point to?
+
+       Answers:
+       1. Add it to an element that's already on the page, for example
+          list.append(li). Until then it only exists in JavaScript.
+       2. textContent treats the text as plain text. innerHTML would run
+          it as HTML, so someone could inject tags or scripts.
+       3. The exact element that was clicked (here, the Remove button),
+          even though the listener is on the <ul>.
+       --------------------------------------------------------------- */
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cefab20fd71347d6a38acf95504d2fe5","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
