@@ -61,102 +61,28 @@
     li span { overflow-wrap: anywhere; }
     li button { background: #b91c1c; padding: 6px 10px; font-size: 0.9rem; }
   </style>
+<head>
+<script>
+function validateForm() {
+  let x = document.forms["myForm"]["fname"].value;
+  if (x[0]!= "E") {
+    alert("Get It Right");
+    return false;
+  }
+}
+</script>
 </head>
 <body>
-  <main>
-    <h1>Skills I'm Learning</h1>
 
-    <form id="skill-form" novalidate>
-      <label for="skill-input">New skill</label>
-      <div class="row">
-        <input id="skill-input" type="text" autocomplete="off" aria-describedby="skill-error">
-        <button type="submit">Add</button>
-      </div>
-      <p id="skill-error" class="error" aria-live="polite"></p>
-    </form>
+<h2>Discussion helper</h2>
 
-    <p id="skill-count">0 skills</p>
-    <ul id="skill-list"></ul>
-  </main>
+<form Name="myForm" action="/action_page.php" onsubmit="return validateForm()" method="post">
+ First & Last Name: <input type="text" name="fname">
+  <input type="submit" value="Submit">
+</form>
 
-  <script>
-    // Lecture 16 On Your Own: build a Skills list.
-    // The HTML and CSS are done. Your job is the JavaScript below.
-    // Work through Steps 1 to 5 in order, and test in the browser after each one.
 
-    // These are already done for you: grab the elements you need.
-    const form = document.querySelector('#skill-form');
-    const input = document.querySelector('#skill-input');
-    const error = document.querySelector('#skill-error');
-    const list = document.querySelector('#skill-list');
-    const count = document.querySelector('#skill-count');
-
-    // Step 5 (stretch, do this one last): make the "0 skills" text match the list.
-    // Hint: list.children.length is the number of <li> items. Call updateCount()
-    // after you add an item and after you remove one.
-    function updateCount() {
-      // TODO
-    }
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault(); // stops the page from reloading when the form submits
-
-      const skill = input.value.trim();
-
-      // Step 1: if skill is empty, show a message ON THE PAGE (not alert()):
-      //   set error.textContent to something like 'Type a skill first.'
-      //   then use return; so nothing else in this function runs.
-      // TODO
-
-      // Step 2: build the new list item and add it to the list.
-      //   const li = document.createElement('li');
-      //   const text = document.createElement('span');
-      //   text.textContent = skill;               (textContent, not innerHTML)
-      //   const removeBtn = document.createElement('button');
-      //   removeBtn.type = 'button';
-      //   removeBtn.textContent = 'Remove';
-      //   removeBtn.setAttribute('aria-label', 'Remove ' + skill);
-      //   li.append(text, removeBtn);
-      //   list.append(li);
-      // TODO
-
-      // Step 3: reset for the next skill.
-      //   clear input.value and error.textContent, then call input.focus();
-      // TODO
-    });
-
-    // Step 1 (part 2): clear the error as soon as the user starts typing again.
-    input.addEventListener('input', function () {
-      // TODO: set error.textContent back to an empty string.
-    });
-
-    // Step 4: ONE click listener on the <ul> handles every Remove button.
-    // This is event delegation: the click bubbles up from the button to the list.
-    list.addEventListener('click', function (event) {
-      // TODO: if the thing that was clicked is a button, remove its <li>.
-      // Hint: const button = event.target.closest('button');
-      //       if (button) { button.closest('li').remove(); }
-      // Then put the cursor back in the input with input.focus();
-    });
-
-    // Test with ONLY your keyboard: Tab to the box, type a skill, press Enter.
-    // Then Tab to a Remove button and press Enter or Space. Everything should work.
-
-    /* ---------------------------------------------------------------
-       Check yourself (answers below, try them first):
-       1. After document.createElement('li'), what do you have to do
-          before it shows up on the page?
-       2. Why use textContent instead of innerHTML for text someone typed?
-       3. With event delegation on the <ul>, what does event.target point to?
-
-       Answers:
-       1. Add it to an element that's already on the page, for example
-          list.append(li). Until then it only exists in JavaScript.
-       2. textContent treats the text as plain text. innerHTML would run
-          it as HTML, so someone could inject tags or scripts.
-       3. The exact element that was clicked (here, the Remove button),
-          even though the listener is on the <ul>.
-       --------------------------------------------------------------- */
+</body>
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cefab20fd71347d6a38acf95504d2fe5","spa":2}' crossorigin="anonymous"></script>
 </body>
